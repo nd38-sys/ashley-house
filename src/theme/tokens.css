@@ -1,0 +1,80 @@
+/* =============================================================
+ * 主題設定檔（唯一來源）— Plumeria Design System（依設計師定稿）
+ * -------------------------------------------------------------
+ * ★ 全站換皮只改這個檔。顏色用 "R G B" 三數字（給 Tailwind 透明度用）。
+ *   日間看 :root；夜間看 .dark（由日夜切換在 <html> 加 .dark）。
+ *
+ * Plumeria 重點：黑色主要按鈕 + 青色點綴 + 淡紫次要 + 大圓角 + Noto Sans TC。
+ * ============================================================= */
+
+:root {
+  /* ---- 字體 ---- */
+  --font-sans: '源泉圓體 R', 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: 'Consolas', ui-monospace, 'SFMono-Regular', Menlo, monospace;
+
+  /* ---- 圓角（Plumeria：卡片 24px、按鈕/輸入 12px、中 16px）---- */
+  --radius: 0.75rem; /* 12px */
+  --radius-lg: 1rem; /* 16px */
+  --radius-xl: 24px; /* 24px */
+
+  /* ---- 陰影 ---- */
+  --shadow-card: 0 2px 8px 0 rgb(0 0 0 / 0.12);
+
+  /* ---- 顏色（日間 / Light）---- */
+  --c-page: 255 255 255; /* 頁面底（極淺灰） */
+  --c-surface: 255 255 255; /* 卡片/面板/Header/側邊欄（白） */
+  --c-surface-2: 250 250 250; /* hover / 次要面板 */
+  --c-border: 204 204 204; /* 邊框 #EBEBF0 */
+  --c-content: 87 87 87; /* 主要文字 #1A1A1A */
+  --c-muted: 107 107 107; /* 次要/說明文字 */
+  --c-toggle: 177 177 177; /* #b1b1b1 開關未啟用 / 勾選框邊框 */
+  --c-toggle-active: 85 85 85; /* #555555 開關啟用 */
+
+  --c-primary: 0 169 122; /* 點綴青 #00B4B6（Logo/focus/active/連結） */
+  --c-primary-content: 255 255 255;
+
+  --c-action: 0 169 122; /* 主要按鈕底（黑） */
+  --c-action-content: 255 255 255; /* 主要按鈕文字（白） */
+  --c-secondary: 244 244 244; /* 次要按鈕底（淡紫 #EDEEFC） */
+  --c-secondary-content: 87 87 87;
+
+  --c-success: 0 169 122; /* #27AE60 */
+  --c-warning: 255 204 0; /* #F2994A */
+  --c-danger: 255 59 59; /* #FF3B30 */
+  --c-info: 0 99 247; /* #007AFF */
+
+  --c-sidebar-bg: 255 255 255;
+  --c-sidebar-content: 71 71 71; /* #474747 */
+  --c-sidebar-active: 0 169 122;
+}
+
+.dark {
+  /* ---- 顏色（夜間 / Dark）---- */
+  --c-page: 30 30 32;
+  --c-surface: 30 30 32;
+  --c-surface-2: 42 42 45;
+  --c-border: 51 51 54;
+  --c-content: 224 224 228;
+  --c-muted: 150 150 158;
+  --c-toggle: 85 85 85; /* #555555 */
+  --c-toggle-active: 182 182 182; /* #b6b6b6 */
+
+  --c-primary: 38 200 202;
+  --c-primary-content: 10 10 10;
+
+  --c-action: 0 169 122; /* 夜間主要按鈕反白（黑底白字 -> 白底黑字） */
+  --c-action-content: 255 255 255;
+  --c-secondary: 244 244 244; /* #474747 */
+  --c-secondary-content: 87 87 87;
+
+  --c-success: 0 169 122;
+  --c-warning: 255 204 0;
+  --c-danger: 255 59 59;
+  --c-info: 0 99 247;
+
+  --c-sidebar-bg: 30 30 32;
+  --c-sidebar-content: 203 203 210;
+  --c-sidebar-active: 38 200 202;
+
+  --shadow-card: 0 1px 2px 0 rgb(0 0 0 / 0.4), 0 4px 12px 0 rgb(0 0 0 / 0.5);
+}

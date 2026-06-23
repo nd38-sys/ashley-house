@@ -1,0 +1,158 @@
+@import './theme/tokens.css';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html,
+  body,
+  #app {
+    height: 100%;
+  }
+  body {
+    /* Plumeria：基礎字級 14px、行高 1.6（較寬鬆） */
+    @apply bg-page text-content font-sans antialiased text-sm leading-relaxed;
+  }
+
+  /* 滑鼠點擊不顯示瀏覽器預設的藍色 focus 外框；鍵盤 Tab 操作仍保留焦點框（無障礙） */
+  :focus:not(:focus-visible) {
+    outline: none;
+  }
+}
+
+@layer components {
+  /* ── 共用元件（依 Plumeria 規格：尺寸/間距/圓角/字級）── */
+
+  /* 標題字級層級 */
+  .page-title {
+    @apply text-2xl font-normal text-content;
+  }
+  .page-sub {
+    @apply mt-1 text-sm text-muted;
+  }
+  .section-title {
+    @apply text-lg font-semibold text-content;
+  }
+
+  /* 按鈕：12px 圓角、加大內距（Plumeria btn-md ≈ 12px/24px） */
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded px-5 py-2.5 text-sm font-medium transition
+      focus:outline-none focus-visible:ring-2 focus-visible:ring-primary/30 disabled:opacity-20 disabled:pointer-events-none disabled:cursor-not-allowed;
+  }
+  .btn-primary {
+    @apply btn bg-action text-action-content border border-border hover:opacity-90;
+  }
+  .btn-secondary {
+    @apply btn bg-secondary text-secondary-content border border-[#d0d0d0] hover:opacity-90;
+  }
+  .btn-danger {
+    @apply btn bg-danger text-white hover:opacity-90;
+  }
+  .btn-ghost {
+    @apply btn text-content hover:bg-surface-2;
+  }
+
+  /* 輸入框：加高到約 46px、12px 圓角 */
+  .input {
+    @apply w-full rounded border border-border bg-surface px-4 py-3 text-sm text-content transition
+      placeholder:text-muted focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/25;
+  }
+  .label {
+    @apply mb-1.5 block text-xs font-medium text-muted;
+  }
+
+  /* 卡片：圓角依設計權杖 radius.card（--radius-xl，目前 8px） */
+  .card {
+    @apply rounded-xl border border-border bg-surface shadow-card;
+  }
+
+  .badge {
+    @apply inline-flex items-center rounded-full px-2.5 py-1 text-xs font-medium;
+  }
+
+  /* 表格：表頭較淡、列高加大（16px） */
+  .table-th {
+    @apply bg-surface px-5 py-3 text-left text-xs font-medium text-muted;
+  }
+  .table-td {
+    @apply px-5 py-4 text-sm text-content;
+  }
+
+  /* 勾選框（多選）— 依設計稿 .ui-checkbox：灰框、5px 圓角、勾選後灰底白勾 */
+  .ui-checkbox {
+    @apply relative inline-block h-5 w-5 shrink-0 cursor-pointer appearance-none rounded-[5px] bg-surface align-middle transition;
+    border: 1px solid rgb(var(--c-toggle));
+  }
+  .ui-checkbox:checked {
+    background-color: rgb(var(--c-content));
+    border-color: rgb(var(--c-content));
+  }
+  .ui-checkbox:checked::after {
+    content: '';
+    position: absolute;
+    left: 6px;
+    top: 2px;
+    width: 5px;
+    height: 10px;
+    border: solid rgb(var(--c-surface));
+    border-width: 0 2px 2px 0;
+    transform: rotate(45deg);
+  }
+  .ui-checkbox:disabled {
+    @apply cursor-not-allowed opacity-50;
+  }
+
+  /* 單選框 — 依設計稿 .ui-radio（accent 用主文字色：日黑夜白） */
+  .ui-radio {
+    @apply h-5 w-5 cursor-pointer;
+    accent-color: rgb(var(--c-content));
+  }
+
+  /* 切換開關 — 依設計稿 .ui-toggle：未啟用淺灰、啟用深灰（日夜對應 --c-toggle / --c-toggle-active） */
+  .ui-toggle {
+    @apply relative inline-block h-6 w-11 shrink-0 cursor-pointer appearance-none rounded-full align-middle transition;
+    background-color: rgb(var(--c-toggle));
+  }
+  .ui-toggle::before {
+    content: '';
+    @apply absolute left-[3px] top-[3px] h-[18px] w-[18px] rounded-full transition;
+    background: #fff;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+  }
+  .ui-toggle:checked {
+    background-color: rgb(var(--c-toggle-active));
+  }
+  .ui-toggle:checked::before {
+    transform: translateX(20px);
+  }
+  .ui-toggle:disabled {
+    @apply cursor-not-allowed opacity-50;
+  }
+
+  /* 下拉選單 — 依設計稿 .ui-select（圓角較大） */
+  .ui-select {
+    @apply w-full cursor-pointer rounded-lg border border-border bg-surface px-4 py-2.5 text-sm text-content outline-none transition focus:border-primary focus-visible:ring-2 focus-visible:ring-primary/25;
+  }
+}
+
+/* 捲軸細節（夜間也好看） */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-thumb {
+  @apply rounded-full bg-border;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+/* 隱藏捲軸外觀，但保留滾輪 / 觸控捲動能力（用於左側選單等） */
+.no-scrollbar {
+  -ms-overflow-style: none; /* IE / 舊版 Edge */
+  scrollbar-width: none; /* Firefox */
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none; /* Chrome / Edge / Safari */
+}

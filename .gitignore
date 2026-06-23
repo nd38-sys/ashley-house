@@ -1,0 +1,29 @@
+# 相依套件
+node_modules/
+
+# 建置輸出
+dist/
+dist-ssr/
+
+# 金鑰與環境變數（鐵則：絕不進版控）
+.env
+.env.local
+.env.production
+.env.*.local
+
+# Supabase 本地暫存
+supabase/.branches/
+supabase/.temp/
+
+# Claude Code 本機/個人設定（settings.json 例外：保留共用的提醒 hook 設定）
+.claude/settings.local.json
+.claude/launch.json
+.claude/.docs-reminder-ts
+
+# 編輯器 / 系統
+.vscode/*
+!.vscode/extensions.json
+.idea/
+.DS_Store
+*.log
+npm-debug.log*

@@ -1,0 +1,82 @@
+# 專案開發規範（Node.js + Supabase）
+
+## 架構決策
+- 採無獨立後端架構：前端直接使用 supabase-js，不建 Express
+- 一般 CRUD：前端透過 supabase-js 直接存取，安全靠 RLS 控管
+- 敏感／需繞過 RLS 的操作（邀請碼驗證、帳號審核、需 Secret key 的邏輯）：寫成 Supabase Edge Functions
+- 禁止建立 Express 或其他獨立 Node.js 後端伺服器
+
+## 技術棧
+- 前端：Vue 3 + Vite + Tailwind
+- 資料存取：@supabase/supabase-js（前端直連）
+- 後端邏輯：Supabase Edge Functions（Deno + TypeScript，非 Node.js）
+- 資料庫：Supabase（本地端開發，非雲端）
+- 套件管理：npm
+
+## Supabase 本地環境
+- 一律使用本地 Supabase（`supabase start`），不要連雲端
+- Project URL: http://127.0.0.1:54321
+- Studio: http://127.0.0.1:54323
+- Edge Functions: http://127.0.0.1:54321/functions/v1
+- 金鑰從 `supabase status` 取得，新版為 Publishable / Secret 格式
+
+## 環境變數規則
+- 前端環境變數加 VITE_ 前綴（Vite 限制）
+- 後端腳本（Node.js CLI、seed 腳本）直接用無前綴變數搭配 dotenv
+- 使用 .env 存放本地值，.env.production 存放上線值
+- 兩者都必須在 .gitignore 內
+
+# .env（本地開發）
+VITE_SUPABASE_URL=http://127.0.0.1:54321
+VITE_SUPABASE_ANON_KEY=sb_publishable_...
+SUPABASE_SERVICE_ROLE_KEY=sb_secret_...
+
+## 金鑰使用規則
+- 前端只能用 Publishable key（sb_publishable_...）
+- Secret key（sb_secret_...）只能用在 Edge Functions 內，禁止出現在前端
+- 所有金鑰透過環境變數讀取，禁止 hardcode
+
+## Supabase 客戶端初始化
+
+// src/lib/supabase.ts（前端用）
+import { createClient } from '@supabase/supabase-js';
+
+export const supabase = createClient(
+  import.meta.env.VITE_SUPABASE_URL,
+  import.meta.env.VITE_SUPABASE_ANON_KEY
+);
+
+// scripts/seed.ts（後端腳本，用 service role）
+import 'dotenv/config';
+import { createClient } from '@supabase/supabase-js';
+
+const supabase = createClient(
+  process.env.SUPABASE_URL!,
+  process.env.SUPABASE_SERVICE_ROLE_KEY!
+);
+
+## 安全規則
+- 每張資料表都必須啟用 RLS（Row Level Security）
+- 凡前端可直接讀寫的表，務必先寫好 RLS policy 才開放
+- 不可僅靠前端邏輯做權限控管，權限以 RLS 為準
+
+## 資料庫變更
+- 修改 schema 一律用 migration（`supabase migration new <描述>`），不要手動改線上
+- Edge Function 用 `supabase functions new ` 建立，`supabase functions deploy` 部署
+
+## 目錄結構慣例
+src/
+  lib/
+    supabase.ts    # Supabase 客戶端單例
+  composables/     # Vue composables（含資料存取邏輯）
+  components/
+  pages/
+scripts/           # Node.js 工具腳本（seed、migrate 等）
+supabase/
+  migrations/
+  functions/
+
+## 部署目標（上線時）
+- 前端：Cloudflare Pages（`npm run build` 後部署 dist）
+- 後端邏輯：Supabase Edge Functions
+- 資料庫：Supabase 雲端專案（本地 migration 推上雲端）

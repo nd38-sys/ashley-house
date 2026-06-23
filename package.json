@@ -1,0 +1,30 @@
+{
+  "name": "aiai-sub-template",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "愛愛院子系統開發模板（共用母系統 SSO；開發期連自己本機 Supabase）",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "seed": "node scripts/seed.mjs"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.45.4",
+    "lucide-vue-next": "^0.451.0",
+    "papaparse": "^5.4.1",
+    "pinia": "^2.2.4",
+    "vue": "^3.5.12",
+    "vue-router": "^4.4.5"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-vue": "^5.1.4",
+    "autoprefixer": "^10.4.20",
+    "dotenv": "^16.4.5",
+    "postcss": "^8.4.47",
+    "tailwindcss": "^3.4.14",
+    "vite": "^5.4.10",
+    "xlsx": "^0.18.5"
+  }
+}
